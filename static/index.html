@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScamShield AI</title>
+<meta name="claude:search" content="ScamShield AI is a mobile-first scam checker. People paste a message, upload a screenshot or check a link to get a risk score, alert a trusted contact, file a one-tap cyber report and view a district scam heat map for Tamil Nadu. Similar to a fraud message detector or phishing checker app. Uses sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf1f2;--card:#fff;--ink:#10262e;--mut:#55707a;--line:#d3e0e3;--pri:#0f5c6e;--pri-ink:#fff;--soft:#d9ecef;--warn:#b97d00;--warnbg:#fff3cf;--bad:#c0352b;--badbg:#fde4e1;--ok:#23794a;--okbg:#ddf3e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a1f;--card:#12272e;--ink:#e6f1f3;--mut:#93aeb6;--line:#244049;--pri:#4fc3d9;--pri-ink:#062029;--soft:#173943;--warn:#f2c14e;--warnbg:#3a2f10;--bad:#ff8a80;--badbg:#411c19;--ok:#6fdc9c;--okbg:#14352325;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a1f;--card:#12272e;--ink:#e6f1f3;--mut:#93aeb6;--line:#244049;--pri:#4fc3d9;--pri-ink:#062029;--soft:#173943;--warn:#f2c14e;--warnbg:#3a2f10;--bad:#ff8a80;--badbg:#411c19;--ok:#6fdc9c;--okbg:#14352325;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible","Noto Sans Tamil",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:1.15rem}
+p{margin:0}
+.hero{background:var(--pri);color:var(--pri-ink);border-radius:22px;padding:22px 20px;display:flex;gap:14px;align-items:center}
+.hero svg{flex:none}
+.hero h1{font-size:1.5rem}
+.hero p{opacity:.9;font-size:.95rem;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.card>h2{margin-bottom:4px}
+.sub{color:var(--mut);font-size:.92rem;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 16px;cursor:pointer;background:var(--pri);color:var(--pri-ink);text-decoration:none;display:inline-block;text-align:center}
+button.ghost,.btn.ghost{background:var(--soft);color:var(--ink)}
+button.danger{background:var(--bad);color:#fff}
+.full{width:100%;margin-top:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:5px;border-radius:14px;margin-bottom:12px}
+.tabs button{background:transparent;color:var(--mut);padding:10px 4px}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.pane[hidden]{display:none}
+.result{margin-top:14px;border-radius:14px;padding:16px;border:2px solid}
+.result.ok{background:var(--okbg);border-color:var(--ok)}
+.result.mid{background:var(--warnbg);border-color:var(--warn)}
+.result.bad{background:var(--badbg);border-color:var(--bad)}
+.verdict{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.verdict b{font-size:1.2rem}
+.score{font-size:1.6rem;font-weight:700}
+.bar{height:10px;border-radius:6px;background:var(--line);margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:currentColor;transition:width .5s}
+.result.ok{color:var(--ok)}.result.mid{color:var(--warn)}.result.bad{color:var(--bad)}
+.result p,.result li{color:var(--ink)}
+.result ul{margin:8px 0 8px 20px;padding:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sos{background:var(--badbg);border:2px solid var(--bad)}
+.sos h2{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tile{border:2px solid transparent;border-radius:12px;padding:10px 6px;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--soft);position:relative;overflow:hidden}
+.tile[aria-pressed="true"]{border-color:var(--ink)}
+.tile span{position:relative}
+.tile::before{content:"";position:absolute;inset:0;background:var(--bad);opacity:var(--a)}
+.tile span small{display:block;font-weight:400;color:var(--ink)}
+.lg{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mut)}
+.lg i{flex:1;height:8px;border-radius:5px;background:linear-gradient(90deg,var(--soft),var(--bad))}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.dlg{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.dlg.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet header{display:flex;justify-content:space-between;align-items:center}
+.sheet pre{white-space:pre-wrap;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.9rem;margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%}
+.tip{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:.95rem}
+.note{font-size:.8rem;color:var(--mut);margin-top:8px}
+img.pv{max-width:100%;max-height:200px;border-radius:12px;margin-top:10px;display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" aria-label="ScamShield AI">
+<svg width="56" height="64" viewBox="0 0 56 64" aria-hidden="true"><path d="M28 3 6 11v18c0 15 9 27 22 32 13-5 22-17 22-32V11L28 3Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="m18 32 7 7 14-15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1 id="hi">Hi there 👋</h1><p>ScamShield AI checks it before you trust it. சந்தேகமா? இங்கே சரிபாருங்க.</p></div>
+</section>
+
+<section class="card" aria-labelledby="scanh">
+<h2 id="scanh">Check something</h2>
+<p class="sub">Paste it, upload it or drop in the link.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="msg">Message</button>
+<button role="tab" aria-selected="false" data-t="img">Image</button>
+<button role="tab" aria-selected="false" data-t="lnk">Link</button>
+</div>
+
+<div class="pane" id="p-msg">
+<label for="msgIn">Message text</label>
+<textarea id="msgIn" placeholder="Paste the SMS or WhatsApp message here"></textarea>
+<button class="full" id="goMsg">Scan message</button>
+</div>
+
+<div class="pane" id="p-img" hidden>
+<label for="imgIn">Screenshot or photo</label>
+<input type="file" id="imgIn" accept="image/*">
+<img class="pv" id="pv" alt="Selected screenshot preview">
+<label for="ocr">Text found in image</label>
+<textarea id="ocr" placeholder="The text read from your image appears here. You can also type it."></textarea>
+<p class="note">Demo: automatic text reading (OCR) connects when the backend is ready.</p>
+<button class="full" id="goImg">Scan image text</button>
+</div>
+
+<div class="pane" id="p-lnk" hidden>
+<label for="lnkIn">Link</label>
+<input id="lnkIn" type="text" inputmode="url" placeholder="https://example.com/offer">
+<button class="full" id="goLnk">Scan link</button>
+</div>
+
+<div id="out" aria-live="polite"></div>
+<p class="note">Messages and links are checked by the ScamShield server.</p>
+</section>
+
+<section class="card sos" aria-labelledby="sosh">
+<h2 id="sosh">Already in a scam?</h2>
+<p class="sub">One tap. We ask a few details and prepare your cyber report.</p>
+<button class="danger full" id="oneTap">Report now</button>
+<button class="ghost full" id="alertBtn">Alert my trusted person</button>
+</section>
+
+<section class="card" aria-labelledby="heath">
+<h2 id="heath">Scams near you</h2>
+<p class="sub">Tap a district. Darker means more reports.</p>
+<div class="grid" id="tiles"></div>
+<div class="lg"><span>Fewer</span><i></i><span>More</span></div>
+<div id="dist" style="margin-top:10px"></div>
+<p class="note" id="heatnote">Sample data for demo. Real numbers come from user reports.</p>
+</section>
+
+<section class="card" aria-labelledby="profh">
+<h2 id="profh">Your details</h2>
+<p class="sub">Saved only on this phone in this demo.</p>
+<label for="nm">Your name</label><input id="nm" autocomplete="name">
+<label for="ph">Your phone number</label><input id="ph" inputmode="tel" autocomplete="tel">
+<div class="row">
+<div><label for="tn">Trusted person</label><input id="tn" placeholder="Amma, Appa, friend"></div>
+<div><label for="tp">Their number</label><input id="tp" inputmode="tel"></div>
+</div>
+<button class="full" id="save">Save details</button>
+</section>
+
+<div class="tip" id="tip"></div>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">
+<div class="sheet">
+<header><h2 id="dh">Report a scam</h2><button class="ghost" id="cl">Close</button></header>
+<label for="rt">What happened?</label>
+<select id="rt"><option>Fake bank or KYC message</option><option>OTP asked</option><option>Prize or lottery</option><option>Fake job or investment</option><option>Parcel or police threat</option><option>Suspicious link</option><option>Other</option></select>
+<label for="rs">Scammer’s number or ID</label><input id="rs" inputmode="tel">
+<label for="rm">Message or what they said</label><textarea id="rm" style="min-height:80px"></textarea>
+<label for="rd">Your district</label><select id="rd"><option>Thanjavur</option><option>Trichy</option><option>Chennai</option><option>Madurai</option><option>Coimbatore</option><option>Salem</option><option>Tirunelveli</option><option>Vellore</option><option>Erode</option></select>
+<label for="rl">Money lost (₹, 0 if none)</label><input id="rl" inputmode="numeric" value="0">
+<button class="full" id="mk">Prepare report</button>
+<div id="rep" hidden>
+<pre id="rtx"></pre>
+<div class="acts">
+<button id="cp">Copy report</button>
+<a class="btn danger" href="tel:1930">Call 1930</a>
+<a class="btn ghost" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Open cybercrime.gov.in</a>
+</div>
+<p class="note">If money was lost, call 1930 first. The sooner, the better.</p>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var P={name:"",phone:"",tn:"",tp:""};
+try{var s=localStorage.getItem("ss_profile");if(s)P=JSON.parse(s)}catch(e){}
+function paint(){$("hi").textContent="Hi, "+(P.name||"there")+" 👋";$("nm").value=P.name||"";$("ph").value=P.phone||"";$("tn").value=P.tn||"";$("tp").value=P.tp||""}
+paint();
+function toast(t){var x=$("toast");x.textContent=t;x.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){x.style.display="none"},2600)}
+$("save").onclick=function(){P={name:$("nm").value.trim(),phone:$("ph").value.trim(),tn:$("tn").value.trim(),tp:$("tp").value.trim()};try{localStorage.setItem("ss_profile",JSON.stringify(P))}catch(e){}paint();toast("Details saved")};
+
+/* tabs */
+var tabs=document.querySelectorAll(".tabs button");
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute("aria-selected",x===b)});["msg","img","lnk"].forEach(function(k){$("p-"+k).hidden=(k!==b.dataset.t)});$("out").innerHTML=""}});
+
+/* scoring (demo rules, replace with backend AI) */
+var R=[[/congratulation|you have won|winner|lottery|prize|lucky draw/i,30,"Prize or lottery bait"],[/\botp\b|\bpin\b|cvv|password/i,25,"Asks for OTP, PIN or password"],[/kyc|blocked|suspend|freez|deactivat/i,25,"Fake account block or KYC threat"],[/urgent|immediately|within \d+ ?(hour|min)|last chance|expire/i,15,"False urgency"],[/https?:\/\/|bit\.ly|tinyurl|t\.me|wa\.me/i,20,"Contains a link"],[/arrest|police|cbi|customs|parcel|courier|digital arrest/i,25,"Police or parcel threat"],[/refund|cashback|reward point/i,12,"Refund or reward bait"],[/work from home|part.?time job|earn .{0,20}daily|investment|double your/i,20,"Easy-money offer"],[/processing fee|registration fee|send (money|rs|₹)|pay .{0,15}fee/i,20,"Asks you to pay first"],[/பரிசு|வாழ்த்துக்கள்|ஓடிபி|உடனடியாக|கணக்கு முடக்க|லிங்க்/,25,"Tamil scam keywords"]];
+function scoreText(t){var sc=0,rs=[];R.forEach(function(r){if(r[0].test(t)){sc+=r[1];rs.push(r[2])}});return{sc:Math.min(100,sc),rs:rs}}
+function scoreLink(u){var rs=[],sc=0,x;u=u.trim();try{x=new URL(/^https?:\/\//i.test(u)?u:"http://"+u)}catch(e){return{sc:40,rs:["This does not look like a valid link"]}}
+var h=x.hostname,add=function(p,m){sc+=p;rs.push(m)};
+if(/^(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|rb\.gy|is\.gd|shorturl\.at)$/i.test(h))add(30,"Shortened link hides the real site");
+if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h))add(40,"Uses a number address, not a website name");
+if(x.protocol==="http:")add(15,"Not secure (no https)");
+if(h.length>30||h.split(".").length>4)add(20,"Very long or odd web address");
+if((h.match(/-/g)||[]).length>=2)add(15,"Many hyphens in the name");
+if(/\.(xyz|top|click|loan|work|icu|tk|cf|gq|buzz)$/i.test(h))add(25,"Risky website ending");
+if(/login|verify|update|kyc|secure|bank|gift|prize|reward|refund/i.test(u))add(20,"Words used to trick you (login, verify, gift)");
+if(/@/.test(u)||/xn--/.test(h))add(25,"Disguised address");
+return{sc:Math.min(100,sc),rs:rs}}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function show(r,kind){var c,v,a;
+if(r.sc<25){c="ok";v="Looks safe";a="No red flags found, but never share your OTP or PIN with anyone."}
+else if(r.sc<55){c="mid";v="Be careful";a="Do not reply or click yet. Check with the official app or number, or ask your trusted person."}
+else{c="bad";v="High risk. Likely a scam";a="Do not click, reply or pay. Never share OTP. Report it below."}
+var li=r.rs.length?"<ul>"+r.rs.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>":"<p style='margin-top:8px'>Nothing suspicious matched.</p>";
+var btn=c==="bad"?'<div class="acts"><button class="danger" id="r1">Report this</button><button class="ghost" id="r2">Alert trusted person</button></div>':"";
+$("out").innerHTML='<div class="result '+c+'"><div class="verdict"><b>'+v+'</b><span class="score">'+r.sc+'/100</span></div><div class="bar"><i style="width:'+r.sc+'%"></i></div><p><b>Why:</b></p>'+li+'<p>'+a+'</p>'+btn+'</div>';
+if(c==="bad"){$("r1").onclick=openRep;$("r2").onclick=alertTrusted;lastScan=kind}
+$("out").scrollIntoView({behavior:"smooth",block:"nearest"})}
+var lastScan="";
+function need(v,m){if(!v.trim()){toast(m);return false}return true}
+async function checkMsg(t){try{var r=await fetch("/check-message",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});if(!r.ok)throw new Error("bad");var d=await r.json();return{sc:d.score,rs:d.reasons}}catch(e){toast("Server not reachable. Showing offline check");return scoreText(t)}}
+$("goMsg").onclick=async function(){var t=$("msgIn").value;if(need(t,"Paste a message first")){show(await checkMsg(t),"Message");$("rm").value=t}};
+$("goImg").onclick=async function(){var t=$("ocr").value;if(need(t,"Add the text from the image first")){show(await checkMsg(t),"Image");$("rm").value=t}};
+$("goLnk").onclick=async function(){var u=$("lnkIn").value;if(!need(u,"Enter a link first"))return;try{var r=await fetch("/check-link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u})});if(!r.ok)throw new Error("bad");var d=await r.json();show({sc:d.score,rs:d.reasons},"Link")}catch(e){toast("Server not reachable. Showing offline check");show(scoreLink(u),"Link")}};
+$("imgIn").onchange=function(e){var f=e.target.files[0];if(!f)return;var p=$("pv");p.src=URL.createObjectURL(f);p.style.display="block"};
+
+/* trusted alert */
+function alertTrusted(){if(!P.tp){toast("Add your trusted person’s number first");$("tn").scrollIntoView({behavior:"smooth"});return}
+var m="Help: I think I am being scammed. Please call me now. – "+(P.name||"ScamShield user")+" "+(P.phone||"");
+location.href="sms:"+P.tp.replace(/[^\d+]/g,"")+"?body="+encodeURIComponent(m)}
+$("alertBtn").onclick=alertTrusted;
+
+/* report */
+function openRep(){$("dlg").classList.add("on");$("rep").hidden=true}
+$("oneTap").onclick=openRep;$("cl").onclick=function(){$("dlg").classList.remove("on")};
+$("mk").onclick=async function(){var d=new Date().toLocaleString("en-IN");
+$("rtx").textContent="CYBER FRAUD REPORT (prepared with ScamShield AI)\nDate: "+d+"\nName: "+(P.name||"-")+"\nPhone: "+(P.phone||"-")+"\nDistrict: "+$("rd").value+"\nType: "+$("rt").value+"\nScammer number/ID: "+($("rs").value||"-")+"\nMoney lost: ₹"+($("rl").value||"0")+"\nDetails: "+($("rm").value||"-");
+$("rep").hidden=false;
+try{var r=await fetch("/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:$("rt").value,district:$("rd").value,sender:$("rs").value,details:$("rm").value,amount:parseInt($("rl").value)||0})});if(!r.ok)throw new Error("bad");toast("Report saved. Thank you");curName=$("rd").value;loadHeat()}catch(e){toast("Report prepared. Could not save to server")}};
+$("cp").onclick=function(){var t=$("rtx").textContent;try{navigator.clipboard.writeText(t).then(function(){toast("Report copied")},function(){toast("Press and hold the text to copy")})}catch(e){toast("Press and hold the text to copy")}};
+
+/* heat map: sample data */
+var D=[["Thanjavur",78,[["Bank KYC calls",38],["UPI refund",27],["Fake jobs",20],["Link scams",15]]],["Trichy",64,[["Loan app threats",36],["Fake jobs",28],["OTP",20],["Parcel",16]]],["Chennai",92,[["OTP",34],["Link scams",30],["Parcel and police",21],["Investment",15]]],["Madurai",58,[["Prize messages",33],["UPI refund",30],["Bank KYC",22],["Fake jobs",15]]],["Coimbatore",70,[["Investment",40],["Fake jobs",26],["OTP",18],["Link scams",16]]],["Salem",44,[["Bank KYC",36],["Prize messages",30],["OTP",20],["Link scams",14]]],["Tirunelveli",38,[["UPI refund",35],["Prize messages",30],["Bank KYC",20],["OTP",15]]],["Vellore",52,[["Parcel and police",34],["OTP",26],["Link scams",24],["Fake jobs",16]]],["Erode",41,[["Loan app threats",33],["Bank KYC",29],["OTP",23],["Link scams",15]]]];
+function pick(i){document.querySelectorAll(".tile").forEach(function(t,j){t.setAttribute("aria-pressed",i===j)});var d=D[i];
+$("dist").innerHTML="<h3>"+d[0]+": top scams</h3>"+d[2].map(function(x){return'<div class="li"><span>'+x[0]+"</span><b>"+x[1]+"%</b></div>"}).join("")+'<p class="note">Tip: '+(d[2][0][0].indexOf("KYC")>-1?"Banks never ask for KYC over a call or SMS link.":d[2][0][0]==="OTP"?"Your OTP is a key. Never read it out to anyone.":"Check any offer with an official source before paying.")+"</p>"}
+var curName="Thanjavur";
+function drawTiles(){var sel=D.findIndex(function(x){return x[0]===curName});if(sel<0)sel=0;
+$("tiles").innerHTML=D.map(function(d,i){return'<button class="tile" aria-pressed="false" style="--a:'+(Math.min(d[1],100)/130).toFixed(2)+'" data-i="'+i+'"><span>'+d[0]+"<small>"+(d[3]!=null?d[3]+" reports":d[1])+"</small></span></button>"}).join("");
+document.querySelectorAll(".tile").forEach(function(t){t.onclick=function(){curName=D[+t.dataset.i][0];pick(+t.dataset.i)}});pick(sel)}
+async function loadHeat(){try{var r=await fetch("/heatmap");if(!r.ok)throw new Error("bad");var a=await r.json();if(a.length){var mx=Math.max.apply(null,a.map(function(x){return x.total}));D=a.map(function(x){return[x.district,Math.round(x.total/mx*100),x.types.map(function(t){return[t.name,t.pct]}),x.total]});$("heatnote").textContent="Live from reports saved on this server. Starts with sample reports for the demo."}}catch(e){}
+drawTiles()}
+loadHeat();
+
+/* tip of the day */
+var T=["Banks and police never ask for your OTP, PIN or CVV.","வங்கி உங்க OTP-ஐ ஒருபோதும் கேட்காது.","A prize you never entered for is not a prize.","Digital arrest is not real. Police do not arrest over video calls.","Pause before you click. Scammers rely on hurry."];
+$("tip").textContent="Today’s tip: "+T[new Date().getDate()%T.length];
+</script>
+</body>
+</html>
